@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Ujian SAS Fikih</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#1e293b;--card:#fff;--bd:#cbd5e1;--pill:#eef2f7;--blue:#0b6cf0;--org:#f39c12;--red:#dc2626;--sel:#e6f0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f172a;--fg:#e2e8f0;--card:#1e293b;--bd:#475569;--pill:#1e293b;--sel:#1e3a6e}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,system-ui,sans-serif;font-size:17px}
+.top{text-align:center;padding:10px 12px 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;box-shadow:0 2px 6px #0002}
+.bar{display:inline-flex;gap:14px;background:var(--pill);padding:8px 18px;border-radius:20px;font-weight:600;font-size:16px}
+.bar .c{color:var(--red)}h1{font-size:19px;margin:8px 0 2px}.top p{margin:2px 0;font-size:18px}
+button{font:inherit;cursor:pointer}
+.upd{border:1px solid var(--bd);background:var(--pill);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:15px;margin-left:8px}
+.time{display:inline-block;margin:8px 0;background:#fdf1cc;color:#7a5a00;font-weight:700;padding:8px 18px;border-radius:20px}
+.list{position:absolute;right:0;top:100%;margin-top:-8px;background:var(--blue);color:#fff;border:0;border-radius:10px 0 0 10px;padding:10px 14px}
+main{padding:12px;padding-bottom:90px}
+.card{border:1px solid var(--bd);border-radius:10px;padding:14px 22px;background:var(--card)}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-weight:600;font-size:14px;padding:4px 14px;border-radius:6px;float:right}
+.card h3{margin:0 0 10px;font-size:18px}hr{border:0;border-top:1px solid var(--bd);margin:12px 0}
+.q{line-height:1.6;margin:8px 0}.opt{margin:2px 0 2px 44px}
+.ans{display:flex;align-items:center;gap:16px;border:2px solid var(--bd);border-radius:12px;padding:14px 22px;margin:14px 0;background:var(--card);font-weight:700;width:100%;color:var(--fg);text-align:left}
+.ans i{width:48px;height:48px;border-radius:50%;border:3px solid #94a3b8;flex:none}
+.ans.on{border-color:var(--blue);background:var(--sel)}.ans.on i{border-color:var(--blue);background:radial-gradient(var(--blue) 45%,transparent 50%)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:16px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);box-shadow:0 -2px 6px #0002}
+.nav button{flex:1;border:0;border-radius:8px;color:#fff;font-weight:700;padding:14px}.prev{background:var(--org)}.next{background:var(--blue)}
+.ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+.ov.show{display:flex}.box{background:var(--card);border-radius:14px;padding:22px;max-width:380px;width:100%;text-align:center}
+.box button{margin-top:12px;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:12px 22px;font-weight:700}
+.alarm .box{background:#b91c1c;color:#fff;animation:fl .5s infinite alternate}@keyframes fl{to{background:#7f1d1d}}
+.box input{display:block;width:100%;margin:8px 0;padding:12px;font:inherit;border:2px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.grid button{margin:0;padding:12px 0;background:var(--pill);color:var(--fg);border:1px solid var(--bd)}.grid .d{background:#16a34a;color:#fff}.grid .cur{outline:3px solid var(--blue)}
+</style></head><body>
+<div class="top">
+ <div class="bar"><span id="clk">--:--:--</span><span>|</span><span id="bat">🔋 --</span><span>|</span><span class="c">🛡 Curang: <b id="cur">0</b>/5</span></div>
+ <h1>Materi: 7 FIKIH SAS GANJIL 26-27</h1>
+ <p><b>Nama:</b> <span id="nm">-</span> | Kelas: <span id="kl">-</span></p>
+ <p><b>Progress:</b> <span id="prg">1/10</span> <button class="upd" onclick="alert('Soal sudah yang terbaru.')">⟳ Update Soal</button></p>
+ <div class="time">⌛ Sisa Waktu: <span id="left">01:14:13</span></div>
+ <button class="list" onclick="openGrid()">☰</button>
+</div>
+<main><div class="card"><span class="tag">Pilihan Ganda</span><h3 id="no"></h3><hr><div class="q" id="txt"></div><div id="ops"></div></div><div id="btns"></div></main>
+<div class="nav"><button class="prev" onclick="go(-1)">← Sebelumnya</button><button class="next" id="nx" onclick="go(1)">Selanjutnya →</button></div>
+
+<div class="ov show" id="start"><div class="box"><h3>Siap mengerjakan?</h3><input id="inNama" placeholder="Nama lengkap" autocomplete="off"><input id="inKelas" placeholder="Kelas (contoh: VII-F)" autocomplete="off"><p style="font-size:15px">Jangan keluar dari halaman ini. Jika keluar, sirine berbunyi dan tercatat sebagai kecurangan (maks. 5x).</p><p id="err" style="color:var(--red);font-size:14px;margin:0"></p><button onclick="begin()">Mulai Ujian</button></div></div>
+<div class="ov alarm" id="alarm"><div class="box"><h2>🚨 PERINGATAN!</h2><p>Kamu meninggalkan halaman ujian. Kembali ke soal untuk menghentikan sirine.</p><button onclick="back()">Kembali ke Soal</button></div></div>
+<div class="ov" id="gridov"><div class="box"><h3>Daftar Soal</h3><div class="grid" id="grid"></div><button onclick="closeGrid()">Tutup</button></div></div>
+<div class="ov" id="end"><div class="box"><h2>Ujian Selesai</h2><p id="res"></p><a id="wa" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px">Kirim Hasil ke WhatsApp</a></div></div>
+
+<script>
+const Q=[
+["Seseorang yakin sudah berhadas, lalu ragu apakah sesudahnya sudah berwudu. Menurut kaidah al-yaqin la yazulu bisy-syakk, statusnya ....",["Suci, boleh langsung salat","Salat dulu, lalu berwudu","Masih berhadas dan wajib berwudu","Boleh memilih salah satu"],2],
+["Air dua qullah kemasukan bangkai tikus sehingga baunya berubah. Setelah itu baunya hilang sendiri tanpa ditambah apa pun. Statusnya ....",["Kembali suci dan menyucikan","Tetap najis selamanya","Suci tetapi tidak menyucikan","Suci tetapi makruh dipakai bersuci"],0],
+["Hanafiyah membedakan fardu (dalil qath’i) dan wajib (dalil zhanni). Menurut mereka, membaca Al-Fatihah dalam salat hukumnya ....",["Fardu","Sunnah muakkad","Mubah","Wajib, bukan fardu"],3],
+["Makmum masbuk mendapati imam sedang rukuk di rakaat ketiga salat Zuhur dan sempat tuma’ninah bersama imam. Setelah imam salam, ia menambah ....",["1 rakaat","2 rakaat","3 rakaat","4 rakaat"],2],
+["Seseorang lupa tasyahud awal dan sudah berdiri tegak. Lalu ia kembali duduk dengan sengaja, padahal tahu bahwa ia tidak boleh kembali. Hukum salatnya (mazhab Syafi’i) ....",["Sah, lalu sujud sahwi","Sah tanpa sujud sahwi","Batal","Sah tetapi makruh"],2],
+["Dalam qiyas haramnya wiski atas khamr, ‘illat hukumnya adalah ....",["Iskar (memabukkan)","Terbuat dari anggur","Berwarna merah","Dibeli dengan harta"],0],
+["Terbenamnya matahari terhadap kewajiban salat Magrib termasuk hukum wadh’i berupa ....",["Syarat","Mani’ (penghalang)","Rukun","Sabab (sebab)"],3],
+["Menurut mazhab Maliki dan Hanbali, bersentuhan kulit dengan lawan jenis non-mahram ....",["Selalu membatalkan wudu tanpa syarat","Membatalkan wudu hanya jika disertai syahwat","Tidak pernah membatalkan wudu","Hanya membatalkan jika menyentuh wajah"],1],
+["Mengulang salat di dalam waktunya karena pelaksanaan pertama ada kekurangan disebut ....",["Ada’","Qadha’","I’adah","Ibtida’"],2],
+["Kaidah al-ashlu fil ‘ibadat at-tawqif, wa fil mu’amalat al-ibahah berarti ....",["Ibadah terlarang kecuali ada dalil perintah, muamalah boleh kecuali ada dalil larangan","Ibadah dan muamalah sama-sama boleh","Ibadah boleh, muamalah terlarang","Keduanya terlarang kecuali ada ijma’"],0]];
+const L="ABCD",$=id=>document.getElementById(id),A=Array(Q.length).fill(null);
+let i=0,viol=0,secs=4453,started=false,ctx,osc,gain,lfo,timer,sirenOn=false,done=false;
+function render(){const q=Q[i];$('no').textContent="Soal "+(i+1);
+ $('txt').innerHTML=q[0]+'<div style="margin-top:14px">'+q[1].map((t,k)=>'<div class="opt">'+L[k]+'. '+t+'</div>').join('')+'</div>';
+ $('ops').innerHTML='';
+ $('btns').innerHTML=q[1].map((t,k)=>'<button class="ans'+(A[i]===k?' on':'')+'" onclick="pick('+k+')"><i></i>'+L[k]+'.</button>').join('');
+ $('prg').textContent=A.filter(a=>a!==null).length+'/'+Q.length;
+ $('nx').textContent=i==Q.length-1?'Selesai ✓':'Selanjutnya →';scrollTo(0,0)}
+function pick(k){A[i]=k;render()}
+function go(d){if(i+d>=Q.length){if(confirm('Kumpulkan jawaban sekarang?'))finish('Waktu/pengumpulan selesai.');return}i=Math.max(0,i+d);render()}
+function openGrid(){$('grid').innerHTML=Q.map((_,k)=>'<button class="'+(A[k]!==null?'d ':'')+(k==i?'cur':'')+'" onclick="i='+k+';closeGrid();render()">'+(k+1)+'</button>').join('');$('gridov').classList.add('show')}
+function closeGrid(){$('gridov').classList.remove('show')}
+function fmt(s){return [s/3600|0,(s/60|0)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function tick(){$('clk').textContent=new Date().toLocaleTimeString('id-ID',{hour12:false}).replace(/\./g,':')}
+setInterval(tick,1000);tick();
+try{navigator.getBattery&&navigator.getBattery().then(b=>{const u=()=>$('bat').textContent='🔋 '+Math.round(b.level*100)+'%';u();b.onlevelchange=u})}catch(e){}
+function begin(){const n=$('inNama').value.trim(),k=$('inKelas').value.trim();if(!n||!k){$('err').textContent='Nama dan kelas wajib diisi.';return}
+ $('nm').textContent=n.toUpperCase();$('kl').textContent=k.toUpperCase();ctx=new (window.AudioContext||window.webkitAudioContext)();$('start').classList.remove('show');started=true;render();
+ timer=setInterval(()=>{if(--secs<=0){finish('Waktu habis.')}$('left').textContent=fmt(Math.max(secs,0))},1000)}
+function siren(on){if(!ctx||on===sirenOn)return;sirenOn=on;
+ if(on){ctx.resume();osc=ctx.createOscillator();gain=ctx.createGain();lfo=ctx.createOscillator();const lg=ctx.createGain();
+  osc.type='square';osc.frequency.value=900;lfo.frequency.value=1.5;lg.gain.value=350;gain.gain.value=.4;
+  lfo.connect(lg);lg.connect(osc.frequency);osc.connect(gain);gain.connect(ctx.destination);osc.start();lfo.start();
+  navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}
+ else{try{osc.stop();lfo.stop();osc.disconnect();gain.disconnect()}catch(e){}navigator.vibrate&&navigator.vibrate(0)}}
+function leave(){if(!started||done||sirenOn)return;viol++;$('cur').textContent=viol;siren(true);$('alarm').classList.add('show');
+ if(viol>=5){siren(false);$('alarm').classList.remove('show');finish('Ujian dihentikan karena 5x pelanggaran.')}}
+function back(){siren(false);$('alarm').classList.remove('show')}
+document.addEventListener('visibilitychange',()=>document.hidden?leave():back());
+addEventListener('blur',leave);addEventListener('focus',back);
+function finish(m){done=true;clearInterval(timer);siren(false);$('alarm').classList.remove('show');
+ const s=A.reduce((n,a,k)=>n+(a===Q[k][2]?1:0),0);$('res').innerHTML=m+'<br>Nilai: <b>'+s*10+'</b> ('+s+'/'+Q.length+' benar)<br>Pelanggaran: '+viol+'/5';$('end').classList.add('show');
+ const pesan='Hasil Ujian SAS Fikih\nNama: '+$('nm').textContent+'\nKelas: '+$('kl').textContent+'\nNilai: '+s*10+' ('+s+'/'+Q.length+' benar)\nPelanggaran: '+viol+'/5\nKeterangan: '+m;
+ $('wa').href='https://wa.me/6285956060301?text='+encodeURIComponent(pesan)}
+</script></body></html>
